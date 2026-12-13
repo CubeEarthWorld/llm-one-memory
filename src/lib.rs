@@ -29,4 +29,6 @@ pub use engine::{
 pub use index::{FlatCsrIndex, HybridIndex, fnv1a_64, normalize_entities, tokenize_hashes};
 pub use quant::{FlatInt8Slab, MAX_VEC_DIM, QuantVec, choose_head_dim, dot_i8_i32, norm_i8};
 pub use store::MemoryStore;
-pub use time::{fmt_local, format_utc_offset, parse_utc_offset_secs, system_now};
+#[cfg(not(target_arch = "wasm32"))]
+pub use time::system_now;
+pub use time::{fmt_local, format_utc_offset, parse_utc_offset_secs};
